@@ -16,7 +16,7 @@ A fully refundable deposit of 700 still requires 700 upfront. With 500 saved, th
 
 ## What you can do
 
-Show the funding gap and separate refundable amounts without counting them twice. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+Show the funding gap and separate refundable amounts without counting them twice. Optionally enter due days for each payment and one expected receipt to model the first and largest funding gap, using conservative same-day ordering. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Loan recommendations, legal interpretation, rent collection and deposit recovery. No account, cloud sync or third-party integration.
 
@@ -86,3 +86,16 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 ## Release and privacy
 
 Review each amount against the lease. Refunds are conditional. See the [deployment, data handling and recovery checklist](RELEASE.md).
+
+## Funding-timeline acceptance check
+
+Start with 500.00 saved and one 700.00 fully refundable deposit. Calculate the
+existing upfront cost, then set its due day to 0, and add 300.00 expected income
+on day 1. The timeline should report a day-0 gap of 200.00 and closing
+cash of 100.00 after the receipt. Refundable amounts remain outgoing in
+full; no future return is assumed. Even when income arrives on the same day,
+the plan conservatively assumes payments first. Dates are expressed as whole
+days from today (0–365), not promised bank settlement times. The optional
+timeline's input controls are not stored in downloaded plans; re-enter them
+after opening, and use the printed results to retain the assumptions.
+The example is fictional. This is not a loan recommendation or financial advice.

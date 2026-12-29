@@ -53,3 +53,7 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Deposit timing", () => {
+  assert.equal(calculate([500], [[700, 700]])[0], "200.00");
+});

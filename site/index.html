@@ -51,6 +51,17 @@
           <button id="pin" hidden>Pin for comparison</button>
           <button id="save" hidden>Save plan</button>
           <button id="print" hidden>Print or save PDF</button>
+          <section id="timelineControls" hidden>
+            <h3>Plan cash by due day</h3>
+            <p><small>Day 0 means today. Payments are assumed due before income on the same day;
+            refunds are not counted unless you explicitly include confirmed incoming funds.
+            This optional timeline is recalculated in this tab and is not included in saved JSON plans.</small></p>
+            <div id="dueDays"></div>
+            <label>Additional expected funds (one receipt) <input id="timelineFunds" inputmode="decimal" value="0" /></label>
+            <label>Day funds arrive (0–365) <input id="timelineArrival" inputmode="numeric" value="0" /></label>
+            <button type="button" id="calculateTimeline">Calculate funding timeline</button>
+            <p id="timelineMessage" role="status" aria-live="polite"></p>
+          </section>
           <div id="comparison" hidden>
             <hr />
             <h2>Pinned plan</h2>

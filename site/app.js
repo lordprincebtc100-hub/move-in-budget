@@ -1,3 +1,4 @@
+import { timeline, money } from "./timeline.js";
 import { stress, scenario, encode, decode } from "./plan.js";
 import { settings, columns, example, calculate } from "./engine.js";
 const find = (s) => document.querySelector(s);
@@ -43,6 +44,7 @@ function dirty() {
   print.hidden = true;
   find("#save").hidden = true;
   find("#pin").hidden = true;
+  find("#timelineControls").hidden = true;
   find("#add").disabled = entries.childElementCount >= 50;
 }
 function add(values = [], title = "") {
@@ -120,6 +122,7 @@ function show() {
     print.hidden = false;
     find("#save").hidden = false;
     find("#pin").hidden = false;
+    setupTimeline(rows);
   } catch (e) {
     error.textContent = e.message;
     error.focus();
@@ -138,7 +141,7 @@ find("#add").onclick = () => {
 function replace(data) {
   if (
     (!find("#comparison").hidden ||
-      [...document.querySelectorAll("input")].some((i) => i.value)) &&
+      [...find("form").querySelectorAll("input")].some((i) => i.value)) &&
     !confirm("Replace all entries and remove any pinned plan?")
   )
     return false;
@@ -214,5 +217,54 @@ picker.onchange = async () => {
   } catch (e) {
     error.textContent = e instanceof SyntaxError ? "Invalid JSON plan." : e.message;
     error.focus();
+  }
+};
+
+function clearTimeline() {
+  find("#timelineReport")?.remove();
+  find("#timelineMessage").textContent = "";
+}
+function setupTimeline(rows) {
+  find("#dueDays").replaceChildren(...rows.map((r, i) => {
+    const label = element("label", (r[0].trim() || "Row " + (i + 1)) + " — due day (0–365)");
+    const input = element("input");
+    input.inputMode = "numeric";
+    input.maxLength = 3;
+    input.value = "0";
+    input.oninput = clearTimeline;
+    label.append(input);
+    return label;
+  }));
+  find("#timelineFunds").value = "0";
+  find("#timelineArrival").value = "0";
+  clearTimeline();
+  find("#timelineControls").hidden = false;
+}
+find("#timelineFunds").oninput = clearTimeline;
+find("#timelineArrival").oninput = clearTimeline;
+find("#calculateTimeline").onclick = () => {
+  clearTimeline();
+  try {
+    const forecast = timeline(read(find("#settings"))[0],
+      Array.from(entries.children, row => read(row).slice(1)),
+      read(find("#dueDays")), find("#timelineFunds").value, find("#timelineArrival").value);
+    const report = element("section");
+    report.id = "timelineReport";
+    const first = forecast.firstShortfall
+      ? "First funding gap: Day " + forecast.firstShortfall.day + " · " + money(forecast.firstShortfall.amount)
+      : "No funding gap under these assumptions";
+    report.append(element("b", "Funding timeline"), element("p", first),
+      element("p", "Largest cumulative gap: " + money(forecast.maximumTopUp) +
+        " · Closing cash: " + money(forecast.closing)));
+    for (const d of forecast.days) {
+      report.append(element("p", "Day " + d.day + ": " + money(d.due) + " due · " +
+        money(d.beforeIncome) + " before income · " + money(d.received) + " incoming · " +
+        money(d.closing) + " closing cash"));
+    }
+    report.append(element("small", "Negative balances are projected funding gaps, not available credit. Payments come before same-day income; no refundable deposits are automatically returned."));
+    result.append(report);
+    find("#timelineMessage").textContent = first;
+  } catch (e) {
+    find("#timelineMessage").textContent = e.message;
   }
 };

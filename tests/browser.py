@@ -52,6 +52,19 @@ def check(browser, directory):
             assert page.inner_text("#result strong") == original
             assert page.pdf().startswith(b"%PDF")
             page.click("#unpin")
+            if directory.resolve().parent.name == "move-in-budget":
+                page.fill("#timelineFunds", "300")
+                page.fill("#timelineArrival", "1")
+                page.click("#calculateTimeline")
+                report = page.locator("#timelineReport")
+                assert "First funding gap: Day 0 · 180.00" in report.inner_text()
+                assert "Closing cash: 120.00" in report.inner_text()
+                page.click("#pin")
+                assert "Closing cash: 120.00" in page.locator("#snapshot").inner_text()
+                page.fill("#timelineArrival", "366")
+                assert page.locator("#timelineReport").count() == 0
+                page.click("#calculateTimeline")
+                assert "whole day" in page.inner_text("#timelineMessage")
             page.click("#add")
             page.locator("fieldset button").last.click()
         assert not errors, errors

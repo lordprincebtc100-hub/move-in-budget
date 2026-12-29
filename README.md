@@ -1,5 +1,9 @@
 # Move-In Budget
 
+[Open calculator](https://move-in-budget.humaneadage4096.chatgpt.site)
+
+**Scenario** · Savings fall by 10% (rounded down to cents). The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Work out how much cash you need before moving into a rental and see whether your savings cover it.
 
 List rent, deposits, transport and other upfront payments in one currency. Mark the refundable part of each payment. The calculator includes it in the cash you need today and shows how much you might get back later.

@@ -1,12 +1,14 @@
 # Move-In Budget
 
-**Can you cover the cost of moving in?** Renters can overlook deposits, moving fees and upfront payments when comparing a lease with their savings.
+## Project description
 
-## Project brief
+Work out how much cash you need before moving into a rental and see whether your savings cover it.
 
-Intended users are renters reviewing move-in costs. List each amount due before you receive the keys. Include refundable deposits because you still need the cash upfront. Use one currency throughout.
+List rent, deposits, transport and other upfront payments in one currency. Mark the refundable part of each payment. The calculator includes it in the cash you need today and shows how much you might get back later.
 
-**V1 must deliver** — Show the funding gap and separate refundable amounts without counting them twice. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+## What you can do
+
+Show the funding gap and separate refundable amounts without counting them twice. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Loan recommendations, legal interpretation, rent collection and deposit recovery. No account, cloud sync or third-party integration.
 

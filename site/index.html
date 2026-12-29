@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Move-In Budget</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>◒　Move-In Budget</b><span>Housing　/　Personal planner</span>
+      </header>
+      <h1>Can you cover the cost of moving in?</h1>
+      <p>
+        List each amount due before you receive the keys. Include refundable
+        deposits because you still need the cash upfront. Use one currency
+        throughout.
+      </p>
+      <div class="layout">
+        <noscript>Enable JavaScript to calculate a plan.</noscript>
+        <form autocomplete="off" novalidate>
+          <div id="settings"></div>
+          <hr />
+          <h2>Upfront costs</h2>
+          <div id="entries"></div>
+          <button id="add" type="button">＋ Add row</button>
+          <div class="actions">
+            <button class="primary">Calculate</button
+            ><button type="button" id="sample">Try example</button
+            ><button type="button" id="clear">Clear</button>
+          </div>
+          <div role="alert"></div>
+        </form>
+        <aside>
+          <h2>Your plan</h2>
+          <div id="result" aria-live="polite"></div>
+          <button id="pin" hidden>Pin for comparison</button>
+          <button id="print" hidden>Print or save PDF</button>
+          <div id="comparison" hidden>
+            <hr />
+            <h2>Pinned plan</h2>
+            <p>Edit the form and calculate again to compare.</p>
+            <div id="snapshot"></div>
+            <button id="unpin">Remove pinned plan</button>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>How to read the example</summary>
+        <p>
+          The three payments total 1,680.00. You need another 180.00 even though
+          700.00 could come back later.
+        </p>
+        <p>
+          Refundable amounts cannot exceed their payment. Enter zero when none
+          is refundable. Future refunds are uncertain.
+        </p>
+      </details>
+      <footer>
+        Calculations stay in this tab. Clear the form before leaving a shared
+        device. Keep a printed copy if needed.
+      </footer>
+    </main>
+  </body>
+</html>

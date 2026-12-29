@@ -141,7 +141,7 @@ find("#add").onclick = () => {
 function replace(data) {
   if (
     (!find("#comparison").hidden ||
-      [...document.querySelectorAll("input")].some((i) => i.value)) &&
+      [...find("form").querySelectorAll("input")].some((i) => i.value)) &&
     !confirm("Replace all entries and remove any pinned plan?")
   )
     return false;
